@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.github/copilot-memories.jsonl
+data/plate_detection/
+runs/
