@@ -1,12 +1,13 @@
 """Ultralytics YOLO11 detector adapter."""
 
+import time
 from pathlib import Path
 
 import torch
 from ultralytics import YOLO
+from ultralytics.engine.trainer import BaseTrainer
 
 from plateforge.models.base import Detection, ObjectDetector, TrainingConfig
-
 
 YOLO11_MODELS = ("yolo11n", "yolo11s", "yolo11m", "yolo11l", "yolo11x")
 
@@ -15,10 +16,22 @@ class YOLO11Detector(ObjectDetector):
     def train(self, config: TrainingConfig) -> Path:
         if config.model not in YOLO11_MODELS:
             choices = ", ".join(YOLO11_MODELS)
-            raise ValueError(f"Unsupported YOLO11 model {config.model!r}; choose {choices}")
+            raise ValueError(
+                f"Unsupported YOLO11 model {config.model!r}; choose {choices}"
+            )
 
-        model_file = f"{config.model}.pt" if config.pretrained else f"{config.model}.yaml"
+        model_file = (
+            f"{config.model}.pt" if config.pretrained else f"{config.model}.yaml"
+        )
         model = YOLO(model_file)
+
+        def pause_every_five_epochs(trainer: BaseTrainer) -> None:
+            completed_epochs = trainer.epoch + 1
+            if completed_epochs % 5 == 0 and completed_epochs < config.epochs:
+                print(f"Pausing for 120 seconds after epoch {completed_epochs}...")
+                time.sleep(120)
+
+        model.add_callback("on_fit_epoch_end", pause_every_five_epochs)
         model.train(
             data=str(config.data),
             epochs=config.epochs,

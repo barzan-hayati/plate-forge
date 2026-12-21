@@ -1,0 +1,11 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+        "label": "Run Codex",
+        "type": "shell",
+        "command": "codex",
+        "problemMatcher": []
+        }
+    ]
+}

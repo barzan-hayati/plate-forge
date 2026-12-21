@@ -4,3 +4,4 @@ __pycache__/
 .github/copilot-memories.jsonl
 data/plate_detection/
 runs/
+*.pt
