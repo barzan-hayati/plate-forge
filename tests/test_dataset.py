@@ -12,7 +12,9 @@ from plateforge.dataset import (
 )
 
 
-def _write_annotation(path: Path, objects: list[tuple[str, tuple[int, int, int, int]]]) -> None:
+def _write_annotation(
+    path: Path, objects: list[tuple[str, tuple[int, int, int, int]]]
+) -> None:
     root = ET.Element("annotation")
     for name, coordinates in objects:
         obj = ET.SubElement(root, "object")
@@ -32,7 +34,9 @@ def test_convert_annotation_clips_and_skips_out_of_image_boxes(tmp_path: Path) -
         [("digit", (-5, 10, 40, 60)), ("letter", (110, 10, 120, 20))],
     )
 
-    converted = _convert_annotation(annotation_path, image_path, {"digit": 0, "letter": 1})
+    converted = _convert_annotation(
+        annotation_path, image_path, {"digit": 0, "letter": 1}
+    )
 
     assert converted.labels == ("0 0.200000 0.600000 0.400000 0.800000",)
     assert converted.clipped_boxes == 1

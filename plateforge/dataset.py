@@ -11,7 +11,6 @@ from typing import Mapping
 import yaml
 from PIL import Image
 
-
 LOGGER = logging.getLogger(__name__)
 IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png", ".bmp", ".webp")
 DEFAULT_SPLITS = {
@@ -51,8 +50,7 @@ def _object_names(annotation_path: Path) -> set[str]:
     except ET.ParseError as error:
         raise DatasetPreparationError(f"Invalid XML: {annotation_path}") from error
     names = {
-        (element.findtext("name") or "").strip()
-        for element in root.findall("object")
+        (element.findtext("name") or "").strip() for element in root.findall("object")
     }
     names.discard("")
     return names
@@ -95,7 +93,9 @@ def _convert_annotation(
                 f"Non-numeric bounding box in {annotation_path}"
             ) from error
         if not all(math.isfinite(value) for value in (x1, y1, x2, y2)):
-            raise DatasetPreparationError(f"Non-finite bounding box in {annotation_path}")
+            raise DatasetPreparationError(
+                f"Non-finite bounding box in {annotation_path}"
+            )
 
         clipped = (
             max(0.0, x1),
@@ -226,7 +226,9 @@ def prepare_yolo_dataset(
             is_previous_generated_config = (
                 isinstance(existing_yaml, dict)
                 and set(existing_yaml) == set(dataset_yaml) | {"path"}
-                and {key: value for key, value in existing_yaml.items() if key != "path"}
+                and {
+                    key: value for key, value in existing_yaml.items() if key != "path"
+                }
                 == dataset_yaml
             )
             if not is_previous_generated_config:

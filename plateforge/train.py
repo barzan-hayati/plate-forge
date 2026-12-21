@@ -15,7 +15,19 @@ def main() -> None:
         default="yolo11",
         help="Registered backend name (currently: yolo11).",
     )
-    parser.add_argument("--model", choices=YOLO11_MODELS, default="yolo11s")
+    model_options = parser.add_mutually_exclusive_group()
+    model_options.add_argument(
+        "--model",
+        choices=YOLO11_MODELS,
+        default="yolo11s",
+        help="YOLO11 model to train (default: yolo11s).",
+    )
+    model_options.add_argument(
+        "--models",
+        nargs="+",
+        choices=YOLO11_MODELS,
+        help="Train multiple YOLO11 models sequentially.",
+    )
     parser.add_argument(
         "--data",
         type=Path,
@@ -28,7 +40,9 @@ def main() -> None:
     parser.add_argument("--imgsz", type=int, default=640)
     parser.add_argument("--batch", type=int, default=8)
     parser.add_argument("--workers", type=int, default=4)
-    parser.add_argument("--device", default="auto", help="'auto', 'cpu', or CUDA id such as '0'.")
+    parser.add_argument(
+        "--device", default="auto", help="'auto', 'cpu', or CUDA id such as '0'."
+    )
     parser.add_argument("--project", type=Path, default=Path("runs"))
     parser.add_argument("--name", default="character-detection")
     parser.add_argument(
@@ -43,21 +57,30 @@ def main() -> None:
             "'python -m plateforge.prepare_dataset' first."
         )
 
-    config = TrainingConfig(
-        data=args.data,
-        model=args.model,
-        epochs=args.epochs,
-        image_size=args.imgsz,
-        batch_size=args.batch,
-        device=args.device,
-        workers=args.workers,
-        pretrained=not args.from_scratch,
-        project=args.project,
-        run_name=args.name,
-    )
-    detector = DetectorFactory.create(args.detector)
-    checkpoint = detector.train(config)
-    print(f"Best checkpoint: {checkpoint}")
+    models = args.models or [args.model]
+    if len(models) != len(set(models)):
+        parser.error("--models cannot contain duplicate model names")
+
+    for model_name in models:
+        run_name = f"{args.name}-{model_name}" if len(models) > 1 else args.name
+        config = TrainingConfig(
+            data=args.data,
+            model=model_name,
+            epochs=args.epochs,
+            image_size=args.imgsz,
+            batch_size=args.batch,
+            device=args.device,
+            workers=args.workers,
+            pretrained=not args.from_scratch,
+            project=args.project,
+            run_name=run_name,
+        )
+        detector = DetectorFactory.create(args.detector)
+        checkpoint = detector.train(config)
+        if len(models) > 1:
+            print(f"{model_name} best checkpoint: {checkpoint}")
+        else:
+            print(f"Best checkpoint: {checkpoint}")
 
 
 if __name__ == "__main__":

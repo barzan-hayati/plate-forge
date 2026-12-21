@@ -1,0 +1,94 @@
+{
+    "[python]": {
+        "editor.defaultFormatter": "ms-python.black-formatter",  // "ms-python.python"
+        "editor.formatOnSave": true
+    },
+
+    "[json]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    
+    "[yaml]": {
+        "editor.defaultFormatter": "redhat.vscode-yaml",// or "mauve.better-yaml-formatter" or "eamodio.yaml-fmt", "esbenp.prettier-vscode"
+        "editor.formatOnSave": true
+    },
+    "yaml.validate": true,
+    "yaml.format.enable": true,
+    // "yaml.schemas": {
+    //     "file:///home/user/project/schema.json": "/*.yaml"   // link schema to YAML files
+    // },
+    "yaml.schemas": {},
+    "yaml.trace.server": "verbose",     // debug autocomplete and validation
+    "yaml.schemaStore.enable": true,     // use default online schemas
+
+    // ---------- Better YAML Formatter settings ----------
+    "betterYAMLFormatter.formatOnSave": false,
+    // "betterYAMLFormatter.spaces": 2,
+    // "betterYAMLFormatter.sortKeys": false,   // optional, you can sort keys automatically
+    // "betterYAMLFormatter.keepBlankLines": true,
+
+    // ---------- YAMLfmt settings ----------
+    "yamlfmt.enable": false,
+    // "yamlfmt.editor.formatOnSave": true,
+    // "yamlfmt.indent": 2,             // number of spaces
+    // "yamlfmt.keepComments": true,
+
+    // ---------- YAML Sort ----------
+    "yamlSort.autoSort": false,
+
+    // ---------- MARKDOWN GENERAL ----------
+    "[markdown]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnSave": true,
+        "editor.wordWrap": "on",
+        "editor.quickSuggestions": {
+            "other": true,
+            "comments": true,
+            "strings": true
+        }
+    },
+
+    // ---------- PRETTIER ----------
+    "prettier.proseWrap": "preserve",
+    "prettier.printWidth": 100,
+    "prettier.singleQuote": false,
+    "prettier.tabWidth": 4,
+    "prettier.useTabs": false,
+    "prettier.trailingComma": "es5",
+
+    // ---------- MARKDOWNLINT ----------
+    "markdownlint.run": "onSave",
+    "markdownlint.config": {
+        "MD013": false,
+        "MD033": false,
+        "MD041": false
+    },
+
+    // ---------- MARKDOWN ALL IN ONE ----------
+    "markdown.extension.toc.updateOnSave": true,
+    "markdown.extension.list.indentationSize": "adaptive",
+
+    // ---------- MARKDOWN PREVIEW ----------
+    "markdown.preview.scrollPreviewWithEditor": true,
+    "markdown.preview.scrollEditorWithPreview": true,
+
+    // ---------- MARKDOWN PREVIEW ENHANCED ----------
+    "markdown-preview-enhanced.previewTheme": "github-light.css",
+    "markdown-preview-enhanced.codeBlockTheme": "github.css",
+    "markdown-preview-enhanced.enableScriptExecution": true,
+    "markdown-preview-enhanced.enableWikiLinkSyntax": true,
+    "markdown-preview-enhanced.mermaidTheme": "default",
+
+    // ---------- MERMAID SUPPORT ----------
+    "markdown-mermaid.lightModeTheme": "default",
+    "markdown-mermaid.darkModeTheme": "dark",
+
+    // Python Environment Configuration
+    "python.defaultInterpreterPath": "/home/hayati/Documents/annotator-env/bin/python",
+    "python.terminal.activateEnvironment": true,
+    "python.analysis.autoImportCompletions": true,
+    // "python.analysis.typeCheckingMode": "basic"
+
+    "python.envFile": "${workspaceFolder}/video_capture_service/.env",
+    "python.terminal.useEnvFile": true
+}
